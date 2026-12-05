@@ -1,951 +1,488 @@
-
-
 <!DOCTYPE html>
-
 <html lang="zh-CN">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Merry Christmas 3D</title>
-
+<meta name="theme-color" content="#07131b">
+<title>✨ Merry Christmas · 圣诞奇境</title>
 <style>
-
-* {
-
-  margin: 0;
-
-  padding: 0;
-
-  box-sizing: border-box;
-
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --gold:#f8d98a;--cream:#fff4d9;
+ --green:#087b50;--deep:#04151a;
 }
-
-body {
-
-  overflow: hidden;
-
-  background: #020b09;
-
-  font-family: Georgia, serif;
-
-  color: #fff;
-
+body{
+ min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(ellipse at 50% 35%,#173b37 0%,#091e25 48%,#030b12 100%);
+ color:var(--cream);font-family:Georgia,"PingFang SC",sans-serif;
+ text-align:center;
 }
-
-canvas {
-
-  display: block;
-
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 50% 30%,transparent 0%,#02080d 90%);
+ z-index:0;
 }
-
-#ui {
-
-  position: fixed;
-
-  inset: 0;
-
-  pointer-events: none;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  padding: 9vh 15px 7vh;
-
-  z-index: 5;
-
+#effects{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+main{position:relative;z-index:2;padding:35px 15px 65px}
+.eyebrow{font-size:11px;letter-spacing:6px;color:#e9c77e;margin:8px 0 14px}
+h1{
+ font-size:clamp(30px,8vw,52px);font-weight:400;
+ letter-spacing:5px;color:#ffe8b2;
+ text-shadow:0 0 25px #e6b85c80,0 3px 8px #000;
 }
-
-h1 {
-
-  font-size: clamp(27px, 6vw, 48px);
-
-  letter-spacing: 9px;
-
-  color: #f4d99b;
-
-  font-weight: 400;
-
-  text-shadow: 0 0 25px #e9bd62;
-
-  animation: titleGlow 3s infinite alternate;
-
+.subtitle{font-size:13px;color:#c4c5ad;letter-spacing:3px;margin-top:12px}
+.divider{
+ width:90px;height:1px;margin:23px auto;
+ background:linear-gradient(90deg,transparent,#e9c77e,transparent)
 }
-
-.subtitle {
-
-  margin-top: 16px;
-
-  font-size: 10px;
-
-  letter-spacing: 5px;
-
-  color: #9eb5a9;
-
-  text-align: center;
-
+#treeScene{
+ position:relative;width:min(340px,90vw);height:425px;
+ margin:5px auto 0;perspective:900px;
 }
-
-.bottom {
-
-  text-align: center;
-
+.tree{
+ position:absolute;inset:0;transform-style:preserve-3d;
+ animation:sway 7s ease-in-out infinite;
 }
-
-#blessing {
-
-  color: #f5dca2;
-
-  font-size: 19px;
-
-  letter-spacing: 3px;
-
-  opacity: 0;
-
-  transition: opacity 1s;
-
-  margin-bottom: 16px;
-
+@keyframes sway{
+ 0%,100%{transform:rotateY(-9deg) rotateX(2deg)}
+ 50%{transform:rotateY(9deg) rotateX(-1deg)}
 }
-
-.tip {
-
-  font-size: 11px;
-
-  color: #819a8e;
-
-  letter-spacing: 3px;
-
+.star{
+ position:absolute;z-index:8;top:8px;left:50%;
+ transform:translateX(-50%);
+ color:#fff1a5;font-size:48px;
+ text-shadow:0 0 10px #fff,0 0 28px #ffce52,0 0 55px #ffb52b;
+ animation:twinkle 1.6s ease-in-out infinite alternate;
 }
-
-@keyframes titleGlow {
-
-  from { text-shadow: 0 0 10px #a77b36; }
-
-  to { text-shadow: 0 0 35px #ffdc83; }
-
+@keyframes twinkle{to{transform:translateX(-50%) scale(1.23);filter:brightness(1.5)}}
+.tree-layer{
+ position:absolute;left:50%;transform:translateX(-50%);
+ width:0;height:0;
+ border-left:var(--w) solid transparent;
+ border-right:var(--w) solid transparent;
+ border-bottom:var(--h) solid #08744d;
+ filter:drop-shadow(0 9px 9px #0008);
 }
-
+.layer1{--w:48px;--h:105px;top:67px;z-index:4;
+ border-bottom-color:#168c59}
+.layer2{--w:77px;--h:130px;top:119px;z-index:3;
+ border-bottom-color:#0c784b}
+.layer3{--w:108px;--h:145px;top:178px;z-index:2;
+ border-bottom-color:#086442}
+.layer4{--w:140px;--h:155px;top:237px;z-index:1;
+ border-bottom-color:#064d39}
+.tree-layer:after{
+ content:"";position:absolute;left:calc(var(--w) * -.65);
+ top:calc(var(--h) * .48);width:calc(var(--w) * 1.3);
+ height:calc(var(--h) * .25);
+ border-radius:50%;
+ background:linear-gradient(90deg,#ffffff00,#83c58b65,#ffffff00);
+}
+.trunk{
+ position:absolute;top:363px;left:50%;transform:translateX(-50%);
+ width:31px;height:43px;background:linear-gradient(90deg,#442516,#98633b,#392013);
+ border-radius:3px;z-index:0;
+}
+.lights{
+ position:absolute;inset:0;z-index:5;pointer-events:none;
+}
+.light{
+ position:absolute;width:7px;height:7px;border-radius:50%;
+ background:#ffe8a0;box-shadow:0 0 8px 3px #ffce5b;
+ animation:blink 1.5s infinite alternate;
+}
+.light:nth-child(3n){background:#ff8290;box-shadow:0 0 9px #ff6475}
+.light:nth-child(4n){background:#8ceaff;box-shadow:0 0 9px #61cfff}
+@keyframes blink{to{opacity:.3;transform:scale(.7)}}
+.ornament{
+ position:absolute;z-index:7;width:14px;height:14px;
+ border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff7d3,#e6aa35 45%,#98530c);
+ box-shadow:0 0 9px #ffd66c;
+}
+.ornament.red{background:radial-gradient(circle at 30% 25%,#fff,#fa8490 35%,#a31936)}
+.ornament.blue{background:radial-gradient(circle at 30% 25%,#fff,#78d9ec 35%,#11638c)}
+.tree-bottom{
+ position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+ width:280px;height:30px;border-radius:50%;
+ background:radial-gradient(ellipse,#c9a05a65,transparent 70%);
+ filter:blur(4px);
+}
+.gifts{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+ width:230px;display:flex;justify-content:center;align-items:end;gap:9px;z-index:9}
+.gift{
+ position:relative;width:55px;height:45px;border:1px solid #f4d68c;
+ background:linear-gradient(135deg,#a72a3b,#641528);
+ border-radius:3px;box-shadow:0 7px 15px #0007;cursor:pointer;
+}
+.gift:nth-child(2){width:64px;height:58px;background:linear-gradient(135deg,#d4a74d,#8c5b18)}
+.gift:nth-child(3){background:linear-gradient(135deg,#176c50,#073e32)}
+.gift:before{content:"";position:absolute;left:43%;height:100%;width:8px;background:#f3d68b}
+.gift:after{content:"";position:absolute;top:-8px;left:28%;width:42%;height:9px;
+ border:3px solid #f5d98c;border-radius:50%}
+.gift span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+ font-size:9px;color:white;white-space:nowrap;z-index:2}
+.hint{font-size:11px;color:#d5c49b;margin:9px auto 24px;letter-spacing:2px}
+.panel{
+ width:min(440px,94vw);margin:18px auto;padding:21px 17px;
+ background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+ border:1px solid #d8bd7650;border-radius:15px;
+ box-shadow:0 10px 35px #0003;backdrop-filter:blur(8px);
+}
+.panel h2{font-size:17px;font-weight:400;letter-spacing:3px;color:var(--gold);margin-bottom:14px}
+#message{font-size:16px;line-height:2;min-height:55px;color:#fff0cf}
+#countdown{display:flex;justify-content:center;gap:10px}
+.timebox{min-width:58px;padding:11px 5px;background:#ffffff0b;border-radius:9px}
+.timebox strong{display:block;font-size:24px;color:#f8d98a;font-weight:400}
+.timebox small{font-size:10px;color:#c6c1a9}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:20px auto}
+button,.upload-label{
+ border:1px solid #d9bb765e;background:#ffffff0b;color:#f9e8c3;
+ padding:11px 16px;border-radius:30px;font-size:12px;
+ letter-spacing:1px;cursor:pointer;transition:.25s;
+}
+button:active,.upload-label:active{transform:scale(.95);background:#ffffff20}
+button:hover,.upload-label:hover{background:#b78c3d33}
+#photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.photo{
+ width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;
+ border:1px solid #d8bd7650;
+}
+#photoInput{display:none}
+.photo-placeholder{
+ grid-column:1/-1;color:#bcb49c;font-size:12px;line-height:2;
+ padding:15px;
+}
+footer{font-size:10px;color:#aaa18b;letter-spacing:2px;margin-top:30px}
+.toast{
+ position:fixed;z-index:20;left:50%;bottom:35px;
+ transform:translateX(-50%);padding:12px 20px;
+ background:#152e28;border:1px solid #e3c67c88;border-radius:25px;
+ color:#ffe7b3;font-size:13px;opacity:0;transition:.3s;pointer-events:none;
+ white-space:nowrap;
+}
+.toast.show{opacity:1}
+@media(max-width:380px){
+ #treeScene{transform:scale(.9);transform-origin:top center;margin-bottom:-35px}
+ .panel{padding:18px 12px}
+}
 </style>
-
 </head>
-
 <body>
+<canvas id="effects"></canvas>
+<main>
+ <div class="eyebrow">A MAGICAL CHRISTMAS NIGHT</div>
+ <h1>Merry Christmas</h1>
+ <div class="subtitle">愿所有美好 如期而至</div>
+ <div class="divider"></div>
 
-<div id="ui">
-
-  <div>
-
-    <h1>MERRY CHRISTMAS</h1>
-
-    <div class="subtitle">
-
-      MAY YOUR DREAMS COME TRUE
-
-    </div>
-
+ <section id="treeScene">
+  <div class="tree" id="tree">
+   <div class="star">★</div>
+   <div class="tree-layer layer1"></div>
+   <div class="tree-layer layer2"></div>
+   <div class="tree-layer layer3"></div>
+   <div class="tree-layer layer4"></div>
+   <div class="trunk"></div>
+   <div class="lights" id="lights"></div>
+   <div class="tree-bottom"></div>
   </div>
-
-  <div class="bottom">
-
-    <div id="blessing">✦ Merry Christmas ✦</div>
-
-    <div class="tip">
-
-      TOUCH THE TREE · MAKE A WISH
-
-    </div>
-
+  <div class="gifts">
+   <div class="gift" data-gift="红色礼物"><span>OPEN</span></div>
+   <div class="gift" data-gift="金色礼物"><span>LOVE</span></div>
+   <div class="gift" data-gift="绿色礼物"><span>JOY</span></div>
   </div>
+ </section>
+ <div class="hint">✦ 点击树下礼物，给圣诞树添加惊喜 ✦</div>
 
-</div>
+ <section class="panel">
+  <h2>✧ CHRISTMAS WISH ✧</h2>
+  <div id="message"></div>
+ </section>
 
-<script type="importmap">
+ <section class="panel">
+  <h2>距离下一个圣诞节</h2>
+  <div id="countdown">
+   <div class="timebox"><strong id="days">000</strong><small>天</small></div>
+   <div class="timebox"><strong id="hours">00</strong><small>小时</small></div>
+   <div class="timebox"><strong id="minutes">00</strong><small>分钟</small></div>
+   <div class="timebox"><strong id="seconds">00</strong><small>秒</small></div>
+  </div>
+ </section>
 
-{
+ <section class="panel">
+  <h2>✧ CHRISTMAS MOMENTS ✧</h2>
+  <div id="photos">
+   <div class="photo-placeholder">在这里放入你珍藏的照片<br>让这个圣诞节留下专属回忆 ♡</div>
+  </div>
+  <div class="controls">
+   <label class="upload-label" for="photoInput">＋ 添加照片</label>
+   <input id="photoInput" type="file" accept="image/*" multiple>
+  </div>
+ </section>
 
-  "imports": {
+ <div class="controls">
+  <button id="musicBtn">♫ 开启圣诞音乐</button>
+  <button id="fireBtn">✧ 绽放烟花</button>
+  <button id="snowBtn">❄ 雪花开关</button>
+  <button id="heartBtn">♡ 爱心雨</button>
+ </div>
 
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+ <footer>MADE WITH LOVE · MERRY CHRISTMAS 2026</footer>
+</main>
+<div class="toast" id="toast"></div>
 
-  }
+<script>
+/* ===== 树上的灯光和装饰 ===== */
+const lights=document.getElementById('lights');
+const positions=[
+ [49,18],[43,29],[57,31],[34,42],[66,44],
+ [26,56],[74,57],[39,60],[60,63],[18,72],
+ [48,73],[80,76],[34,82],[66,85],[50,91]
+];
+positions.forEach((p,i)=>{
+ const e=document.createElement('i');
+ e.className='light';
+ e.style.left=p[0]+'%';e.style.top=p[1]+'%';
+ e.style.animationDelay=(i*.17)+'s';lights.appendChild(e);
+});
+const tree=document.getElementById('tree');
+const baubles=[
+ [42,22],[59,35],[35,44],[65,48],[27,59],
+ [49,56],[73,62],[38,69],[61,74],[48,84]
+];
+baubles.forEach((p,i)=>{
+ const e=document.createElement('i');
+ e.className='ornament '+(i%3===0?'red':i%3===1?'':'blue');
+ e.style.left=p[0]+'%';e.style.top=p[1]+'%';
+ tree.appendChild(e);
+});
 
+/* ===== 祝福语打字动画 ===== */
+const wishes=[
+ '愿你眼中有星河，心中有暖阳。',
+ '愿每一个平凡的日子，都闪闪发光。',
+ '愿你所念皆如愿，所行皆坦途。',
+ '愿这个冬天，有人陪你看雪，有人为你点灯。',
+ 'Merry Christmas！愿幸福和好运常伴你左右。'
+];
+let wi=0,ci=0,deleting=false;
+const message=document.getElementById('message');
+function typeWish(){
+ const word=wishes[wi];
+ message.textContent=word.substring(0,ci);
+ if(!deleting){
+  ci++;
+  if(ci>word.length){deleting=true;setTimeout(typeWish,2200);return;}
+ }else{
+  ci--;
+  if(ci<0){deleting=false;ci=0;wi=(wi+1)%wishes.length;}
+ }
+ setTimeout(typeWish,deleting?55:105);
+}
+typeWish();
+
+/* ===== 圣诞倒计时 ===== */
+function updateCountdown(){
+ const now=new Date();
+ let year=now.getFullYear();
+ let target=new Date(year,11,25,0,0,0);
+ if(now>=target)target=new Date(year+1,11,25,0,0,0);
+ let diff=Math.max(0,target-now);
+ const day=Math.floor(diff/86400000);
+ const hour=Math.floor(diff%86400000/3600000);
+ const min=Math.floor(diff%3600000/60000);
+ const sec=Math.floor(diff%60000/1000);
+ document.getElementById('days').textContent=String(day).padStart(3,'0');
+ document.getElementById('hours').textContent=String(hour).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(min).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(sec).padStart(2,'0');
+}
+updateCountdown();setInterval(updateCountdown,1000);
+
+/* ===== 照片展示 ===== */
+const photoInput=document.getElementById('photoInput');
+photoInput.addEventListener('change',e=>{
+ const files=Array.from(e.target.files||[]).filter(f=>f.type.startsWith('image/')).slice(0,9);
+ const box=document.getElementById('photos');
+ box.innerHTML='';
+ if(!files.length){
+  box.innerHTML='<div class="photo-placeholder">没有选择照片</div>';return;
+ }
+ files.forEach(file=>{
+  const img=document.createElement('img');
+  img.className='photo';
+  img.alt='圣诞回忆';
+  const url=URL.createObjectURL(file);
+  img.src=url;
+  box.appendChild(img);
+ });
+});
+
+/* ===== 提示 ===== */
+const toast=document.getElementById('toast');
+let toastTimer;
+function showToast(s){
+ toast.textContent=s;toast.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
 }
 
+/* ===== 点击礼物，添加装饰 ===== */
+document.querySelectorAll('.gift').forEach((gift,i)=>{
+ gift.addEventListener('click',()=>{
+  const colors=['red','','blue'];
+  const ornament=document.createElement('i');
+  ornament.className='ornament '+colors[i];
+  ornament.style.left=(30+Math.random()*40)+'%';
+  ornament.style.top=(25+Math.random()*55)+'%';
+  tree.appendChild(ornament);
+  gift.style.transform='translateY(-12px) scale(1.08)';
+  setTimeout(()=>gift.style.transform='',350);
+  showToast('🎁 '+gift.dataset.gift+' 已变成树上的新装饰！');
+  burst(innerWidth/2,innerHeight*.4,35);
+ });
+});
+
+/* ===== 粒子系统：雪花、爱心、烟花、点击光效 ===== */
+const canvas=document.getElementById('effects');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+let snowEnabled=true,heartEnabled=false;
+function resize(){
+ W=canvas.width=innerWidth*devicePixelRatio;
+ H=canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ W=innerWidth;H=innerHeight;
+}
+window.addEventListener('resize',resize);resize();
+
+function addParticle(x,y,vx,vy,life,color,size,type){
+ particles.push({x,y,vx,vy,life,max:life,color,size,type,angle:Math.random()*6});
+}
+function burst(x,y,count){
+ for(let i=0;i<count;i++){
+  const a=Math.random()*Math.PI*2;
+  const speed=1+Math.random()*5;
+  addParticle(x,y,Math.cos(a)*speed,Math.sin(a)*speed,
+   45+Math.random()*35,
+   ['#ffe6a1','#ffb8a5','#ffffff','#8be3c0','#f5d477'][Math.floor(Math.random()*5)],
+   1+Math.random()*3,'spark');
+ }
+}
+function drawHeart(x,y,size,color){
+ ctx.save();ctx.translate(x,y);ctx.scale(size/15,size/15);
+ ctx.fillStyle=color;ctx.beginPath();
+ ctx.moveTo(0,5);ctx.bezierCurveTo(-15,-5,-12,-15,0,-8);
+ ctx.bezierCurveTo(12,-15,15,-5,0,5);ctx.fill();ctx.restore();
+}
+let lastSnow=0;
+function animate(t){
+ ctx.clearRect(0,0,W,H);
+ if(snowEnabled&&t-lastSnow>95){
+  lastSnow=t;
+  addParticle(Math.random()*W,-8,(Math.random()-.5)*.8,
+   .7+Math.random()*1.8,200+Math.random()*130,
+   '#ffffff',1+Math.random()*3,'snow');
+ }
+ if(heartEnabled&&Math.random()<.09){
+  addParticle(Math.random()*W,-10,(Math.random()-.5)*.7,
+   .8+Math.random()*1.2,160,'#ff9eae',5+Math.random()*5,'heart');
+ }
+ for(let i=particles.length-1;i>=0;i--){
+  const p=particles[i];
+  p.x+=p.vx;p.y+=p.vy;
+  if(p.type==='spark')p.vy+=.035;
+  p.life--;
+  const alpha=Math.max(0,p.life/p.max);
+  ctx.globalAlpha=alpha;
+  if(p.type==='heart')drawHeart(p.x,p.y,p.size,p.color);
+  else{
+   ctx.fillStyle=p.color;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+  }
+  if(p.life<=0||p.y>H+30)particles.splice(i,1);
+ }
+ ctx.globalAlpha=1;
+ requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+
+/* ===== 点击屏幕触发粒子 ===== */
+document.addEventListener('pointerdown',e=>{
+ if(e.target.closest('button,.gift,.upload-label,input'))return;
+ burst(e.clientX,e.clientY,25);
+ for(let i=0;i<5;i++){
+  addParticle(e.clientX,e.clientY,Math.random()*3-1.5,
+   -Math.random()*3,45,'#ff9fae',5,'heart');
+ }
+});
+
+/* ===== 烟花按钮 ===== */
+function firework(){
+ for(let i=0;i<4;i++){
+  setTimeout(()=>{
+   const x=40+Math.random()*(W-80);
+   const y=50+Math.random()*H*.48;
+   burst(x,y,65);
+  },i*220);
+ }
+}
+document.getElementById('fireBtn').addEventListener('click',firework);
+
+/* ===== 开关 ===== */
+document.getElementById('snowBtn').addEventListener('click',()=>{
+ snowEnabled=!snowEnabled;
+ showToast(snowEnabled?'❄ 雪花已开启':'雪花已暂停');
+});
+document.getElementById('heartBtn').addEventListener('click',()=>{
+ heartEnabled=!heartEnabled;
+ showToast(heartEnabled?'♡ 爱心雨已开启':'爱心雨已关闭');
+});
+
+/* ===== 原创圣诞风背景音乐 ===== */
+let audio=null,musicTimer=null,musicPlaying=false,noteIndex=0;
+const melody=[
+ [523,0.27],[659,0.27],[784,0.42],[659,0.27],
+ [587,0.27],[698,0.27],[880,0.42],[698,0.27],
+ [523,0.27],[659,0.27],[784,0.27],[1047,0.6],
+ [880,0.27],[784,0.27],[659,0.55],[587,0.55]
+];
+function playNote(freq,duration){
+ if(!audio)return;
+ const osc=audio.createOscillator();
+ const gain=audio.createGain();
+ osc.type='sine';osc.frequency.value=freq;
+ gain.gain.setValueAtTime(.0001,audio.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.075,audio.currentTime+.04);
+ gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+duration);
+ osc.connect(gain);gain.connect(audio.destination);
+ osc.start();osc.stop(audio.currentTime+duration+.05);
+}
+function startMusic(){
+ const step=()=>{
+  const n=melody[noteIndex%melody.length];
+  playNote(n[0],n[1]+.12);noteIndex++;
+ };
+ step();musicTimer=setInterval(step,420);
+}
+function stopMusic(){
+ clearInterval(musicTimer);musicTimer=null;
+}
+document.getElementById('musicBtn').addEventListener('click',async()=>{
+ const btn=document.getElementById('musicBtn');
+ if(!audio){
+  const AudioContext=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContext){showToast('当前浏览器不支持音乐播放');return;}
+  audio=new AudioContext();
+ }
+ if(audio.state==='suspended')await audio.resume();
+ musicPlaying=!musicPlaying;
+ if(musicPlaying){
+  startMusic();btn.textContent='♫ 暂停圣诞音乐';
+ }else{
+  stopMusic();btn.textContent='♫ 开启圣诞音乐';
+ }
+});
 </script>
-
-<script type="module">
-
-import * as THREE from "three";
-
-// ==========================
-
-// 场景初始化
-
-// ==========================
-
-const scene = new THREE.Scene();
-
-scene.background = new THREE.Color(0x020b09);
-
-scene.fog = new THREE.FogExp2(0x020b09, 0.025);
-
-const camera = new THREE.PerspectiveCamera(
-
-  45,
-
-  innerWidth / innerHeight,
-
-  0.1,
-
-  1000
-
-);
-
-camera.position.set(0, 1.3, 10);
-
-const renderer = new THREE.WebGLRenderer({
-
-  antialias: true,
-
-  alpha: true
-
-});
-
-renderer.setSize(innerWidth, innerHeight);
-
-renderer.setPixelRatio(
-
-  Math.min(devicePixelRatio, 2)
-
-);
-
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-
-renderer.toneMappingExposure = 1.35;
-
-document.body.appendChild(renderer.domElement);
-
-// ==========================
-
-// 灯光
-
-// ==========================
-
-scene.add(new THREE.AmbientLight(0x456b59, 1.8));
-
-const goldLight = new THREE.PointLight(
-
-  0xffd27a, 120, 30
-
-);
-
-goldLight.position.set(0, 4, 4);
-
-scene.add(goldLight);
-
-const greenLight = new THREE.PointLight(
-
-  0x168d58, 90, 25
-
-);
-
-greenLight.position.set(-4, 0, -3);
-
-scene.add(greenLight);
-
-// ==========================
-
-// 圣诞树主体
-
-// ==========================
-
-const tree = new THREE.Group();
-
-scene.add(tree);
-
-const COUNT = 16000;
-
-const positions = new Float32Array(COUNT * 3);
-
-const colors = new Float32Array(COUNT * 3);
-
-const sizes = new Float32Array(COUNT);
-
-const green = new THREE.Color(0x0d6843);
-
-const lightGreen = new THREE.Color(0x46bd80);
-
-const gold = new THREE.Color(0xe9bd65);
-
-for (let i = 0; i < COUNT; i++) {
-
-  const t = Math.random();
-
-  const y = t * 5.3;
-
-  const radius = (1 - t) * 1.9;
-
-  const angle = Math.random() * Math.PI * 2;
-
-  const r = radius * Math.sqrt(Math.random());
-
-  positions[i * 3] =
-
-    Math.cos(angle) * r;
-
-  positions[i * 3 + 1] =
-
-    y - 2.6;
-
-  positions[i * 3 + 2] =
-
-    Math.sin(angle) * r;
-
-  const color = Math.random() > 0.82
-
-    ? gold
-
-    : Math.random() > 0.5
-
-      ? lightGreen
-
-      : green;
-
-  colors[i * 3] = color.r;
-
-  colors[i * 3 + 1] = color.g;
-
-  colors[i * 3 + 2] = color.b;
-
-  sizes[i] = Math.random();
-
-}
-
-const treeGeometry = new THREE.BufferGeometry();
-
-treeGeometry.setAttribute(
-
-  "position",
-
-  new THREE.BufferAttribute(positions, 3)
-
-);
-
-treeGeometry.setAttribute(
-
-  "color",
-
-  new THREE.BufferAttribute(colors, 3)
-
-);
-
-const treeMaterial = new THREE.PointsMaterial({
-
-  size: 0.035,
-
-  vertexColors: true,
-
-  transparent: true,
-
-  opacity: 0.95,
-
-  blending: THREE.AdditiveBlending,
-
-  depthWrite: false
-
-});
-
-const particles = new THREE.Points(
-
-  treeGeometry,
-
-  treeMaterial
-
-);
-
-tree.add(particles);
-
-// ==========================
-
-// 螺旋金色灯带
-
-// ==========================
-
-const spiralPositions = [];
-
-for (let i = 0; i < 1200; i++) {
-
-  const t = i / 1200;
-
-  const angle = t * Math.PI * 2 * 8;
-
-  const y = t * 5.1 - 2.5;
-
-  const radius = (1 - t) * 1.95 + 0.05;
-
-  spiralPositions.push(
-
-    Math.cos(angle) * radius,
-
-    y,
-
-    Math.sin(angle) * radius
-
-  );
-
-}
-
-const spiralGeometry = new THREE.BufferGeometry();
-
-spiralGeometry.setAttribute(
-
-  "position",
-
-  new THREE.Float32BufferAttribute(
-
-    spiralPositions, 3
-
-  )
-
-);
-
-const spiral = new THREE.Points(
-
-  spiralGeometry,
-
-  new THREE.PointsMaterial({
-
-    color: 0xffd778,
-
-    size: 0.035,
-
-    transparent: true,
-
-    opacity: 0.85,
-
-    blending: THREE.AdditiveBlending
-
-  })
-
-);
-
-tree.add(spiral);
-
-// ==========================
-
-// 顶部星星
-
-// ==========================
-
-const starGeometry = new THREE.OctahedronGeometry(
-
-  0.22, 0
-
-);
-
-const starMaterial = new THREE.MeshBasicMaterial({
-
-  color: 0xffe4a1
-
-});
-
-const star = new THREE.Mesh(
-
-  starGeometry,
-
-  starMaterial
-
-);
-
-star.position.set(0, 2.95, 0);
-
-tree.add(star);
-
-const starGlow = new THREE.PointLight(
-
-  0xffce72, 40, 8
-
-);
-
-starGlow.position.copy(star.position);
-
-tree.add(starGlow);
-
-// ==========================
-
-// 树底部
-
-// ==========================
-
-const trunk = new THREE.Mesh(
-
-  new THREE.CylinderGeometry(0.19, 0.24, 0.8, 12),
-
-  new THREE.MeshStandardMaterial({
-
-    color: 0x75452b,
-
-    roughness: 0.8
-
-  })
-
-);
-
-trunk.position.y = -2.95;
-
-tree.add(trunk);
-
-// ==========================
-
-// 地面光圈
-
-// ==========================
-
-const ring = new THREE.Mesh(
-
-  new THREE.TorusGeometry(1.45, 0.012, 8, 100),
-
-  new THREE.MeshBasicMaterial({
-
-    color: 0xd3a653
-
-  })
-
-);
-
-ring.rotation.x = Math.PI / 2;
-
-ring.position.y = -3.35;
-
-tree.add(ring);
-
-// ==========================
-
-// 飘雪
-
-// ==========================
-
-const SNOW_COUNT = 1600;
-
-const snowPositions = new Float32Array(
-
-  SNOW_COUNT * 3
-
-);
-
-for (let i = 0; i < SNOW_COUNT; i++) {
-
-  snowPositions[i * 3] =
-
-    (Math.random() - 0.5) * 16;
-
-  snowPositions[i * 3 + 1] =
-
-    Math.random() * 12 - 5;
-
-  snowPositions[i * 3 + 2] =
-
-    (Math.random() - 0.5) * 12;
-
-}
-
-const snowGeometry = new THREE.BufferGeometry();
-
-snowGeometry.setAttribute(
-
-  "position",
-
-  new THREE.BufferAttribute(snowPositions, 3)
-
-);
-
-const snow = new THREE.Points(
-
-  snowGeometry,
-
-  new THREE.PointsMaterial({
-
-    color: 0xffffff,
-
-    size: 0.025,
-
-    transparent: true,
-
-    opacity: 0.75
-
-  })
-
-);
-
-scene.add(snow);
-
-// ==========================
-
-// 烟花粒子
-
-// ==========================
-
-const fireworks = [];
-
-function createFirework(x, y, z) {
-
-  const count = 180;
-
-  const pos = [];
-
-  const velocity = [];
-
-  const color = new THREE.Color().setHSL(
-
-    Math.random() * 0.12 + 0.08,
-
-    0.9,
-
-    0.65
-
-  );
-
-  for (let i = 0; i < count; i++) {
-
-    pos.push(x, y, z);
-
-    const theta = Math.random() * Math.PI * 2;
-
-    const phi = Math.random() * Math.PI;
-
-    const speed = 0.7 + Math.random() * 2.2;
-
-    velocity.push(
-
-      Math.sin(phi) * Math.cos(theta) * speed,
-
-      Math.cos(phi) * speed,
-
-      Math.sin(phi) * Math.sin(theta) * speed
-
-    );
-
-  }
-
-  const geometry = new THREE.BufferGeometry();
-
-  geometry.setAttribute(
-
-    "position",
-
-    new THREE.Float32BufferAttribute(pos, 3)
-
-  );
-
-  const material = new THREE.PointsMaterial({
-
-    color,
-
-    size: 0.055,
-
-    transparent: true,
-
-    blending: THREE.AdditiveBlending,
-
-    depthWrite: false
-
-  });
-
-  const firework = new THREE.Points(
-
-    geometry, material
-
-  );
-
-  scene.add(firework);
-
-  fireworks.push({
-
-    object: firework,
-
-    velocity,
-
-    life: 1
-
-  });
-
-}
-
-// ==========================
-
-// 点击触发
-
-// ==========================
-
-const blessing = document.getElementById("blessing");
-
-let messageTimer = 0;
-
-function wish() {
-
-  createFirework(
-
-    (Math.random() - 0.5) * 3,
-
-    Math.random() * 3 + 0.5,
-
-    (Math.random() - 0.5) * 2
-
-  );
-
-  blessing.style.opacity = 1;
-
-  blessing.textContent = [
-
-    "✦ Merry Christmas ✦",
-
-    "✦ Make A Wish ✦",
-
-    "✦ Love & Peace ✦",
-
-    "✦ Have A Wonderful Night ✦"
-
-  ][Math.floor(Math.random() * 4)];
-
-  clearTimeout(messageTimer);
-
-  messageTimer = setTimeout(() => {
-
-    blessing.style.opacity = 0;
-
-  }, 2500);
-
-}
-
-renderer.domElement.addEventListener(
-
-  "pointerdown", wish
-
-);
-
-// ==========================
-
-// 鼠标拖动旋转
-
-// ==========================
-
-let dragging = false;
-
-let lastX = 0;
-
-let lastY = 0;
-
-let targetRotation = 0;
-
-let targetTilt = 0;
-
-renderer.domElement.addEventListener(
-
-  "pointerdown", e => {
-
-    dragging = true;
-
-    lastX = e.clientX;
-
-    lastY = e.clientY;
-
-  }
-
-);
-
-window.addEventListener(
-
-  "pointerup", () => dragging = false
-
-);
-
-window.addEventListener(
-
-  "pointermove", e => {
-
-    if (!dragging) return;
-
-    targetRotation +=
-
-      (e.clientX - lastX) * 0.008;
-
-    targetTilt +=
-
-      (e.clientY - lastY) * 0.003;
-
-    targetTilt = THREE.MathUtils.clamp(
-
-      targetTilt, -0.45, 0.45
-
-    );
-
-    lastX = e.clientX;
-
-    lastY = e.clientY;
-
-  }
-
-);
-
-// ==========================
-
-// 动画循环
-
-// ==========================
-
-const clock = new THREE.Clock();
-
-function animate() {
-
-  requestAnimationFrame(animate);
-
-  const time = clock.getElapsedTime();
-
-  // 树缓慢旋转
-
-  if (!dragging) {
-
-    targetRotation += 0.0018;
-
-  }
-
-  tree.rotation.y +=
-
-    (targetRotation - tree.rotation.y) * 0.04;
-
-  tree.rotation.x +=
-
-    (targetTilt - tree.rotation.x) * 0.04;
-
-  // 星星闪烁
-
-  const pulse = 1 + Math.sin(time * 3) * 0.13;
-
-  star.scale.setScalar(pulse);
-
-  star.rotation.y += 0.012;
-
-  // 灯光呼吸
-
-  goldLight.intensity =
-
-    110 + Math.sin(time * 2) * 20;
-
-  // 雪花飘落
-
-  const snowArray =
-
-    snowGeometry.attributes.position.array;
-
-  for (let i = 0; i < SNOW_COUNT; i++) {
-
-    snowArray[i * 3 + 1] -=
-
-      0.012 + (i % 7) * 0.002;
-
-    snowArray[i * 3] +=
-
-      Math.sin(time + i) * 0.001;
-
-    if (snowArray[i * 3 + 1] < -6) {
-
-      snowArray[i * 3 + 1] = 6;
-
-    }
-
-  }
-
-  snowGeometry.attributes.position.needsUpdate = true;
-
-  // 烟花运动
-
-  for (let i = fireworks.length - 1; i >= 0; i--) {
-
-    const f = fireworks[i];
-
-    const array =
-
-      f.object.geometry.attributes.position.array;
-
-    for (let j = 0; j < f.velocity.length / 3; j++) {
-
-      const k = j * 3;
-
-      f.velocity[k + 1] -= 0.012;
-
-      array[k] += f.velocity[k] * 0.016;
-
-      array[k + 1] += f.velocity[k + 1] * 0.016;
-
-      array[k + 2] += f.velocity[k + 2] * 0.016;
-
-    }
-
-    f.object.geometry.attributes.position.needsUpdate = true;
-
-    f.life -= 0.012;
-
-    f.object.material.opacity = Math.max(0, f.life);
-
-    if (f.life <= 0) {
-
-      scene.remove(f.object);
-
-      f.object.geometry.dispose();
-
-      f.object.material.dispose();
-
-      fireworks.splice(i, 1);
-
-    }
-
-  }
-
-  renderer.render(scene, camera);
-
-}
-
-animate();
-
-// ==========================
-
-// 屏幕自适应
-
-// ==========================
-
-window.addEventListener("resize", () => {
-
-  camera.aspect =
-
-    innerWidth / innerHeight;
-
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(
-
-    innerWidth, innerHeight
-
-  );
-
-  renderer.setPixelRatio(
-
-    Math.min(devicePixelRatio, 2)
-
-  );
-
-});
-
-</script>
-
 </body>
-
 </html>
