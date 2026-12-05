@@ -440,49 +440,115 @@ document.getElementById('heartBtn').addEventListener('click',()=>{
 });
 
 /* ===== 原创圣诞风背景音乐 ===== */
-let audio=null,musicTimer=null,musicPlaying=false,noteIndex=0;
-const melody=[
- [523,0.27],[659,0.27],[784,0.42],[659,0.27],
- [587,0.27],[698,0.27],[880,0.42],[698,0.27],
- [523,0.27],[659,0.27],[784,0.27],[1047,0.6],
- [880,0.27],[784,0.27],[659,0.55],[587,0.55]
+
+/* ===== Jingle Bells 圣诞经典音乐 ===== */
+let audio = null;
+let musicTimer = null;
+let musicPlaying = false;
+
+const melody = [
+  // Jingle Bells
+  [329.63,0.30],[329.63,0.30],[329.63,0.60],
+  [329.63,0.30],[329.63,0.30],[329.63,0.60],
+  [329.63,0.30],[392.00,0.30],[261.63,0.40],
+  [293.66,0.30],[329.63,0.80],
+
+  [349.23,0.30],[349.23,0.30],[349.23,0.30],
+  [349.23,0.30],[349.23,0.30],[329.63,0.30],
+  [329.63,0.30],[329.63,0.30],[329.63,0.30],
+  [293.66,0.30],[293.66,0.30],[329.63,0.30],
+  [293.66,0.30],[392.00,0.80],
+
+  // 第二遍，旋律更加欢快
+  [329.63,0.30],[329.63,0.30],[329.63,0.60],
+  [329.63,0.30],[329.63,0.30],[329.63,0.60],
+  [329.63,0.30],[392.00,0.30],[261.63,0.40],
+  [293.66,0.30],[329.63,0.80],
+
+  [349.23,0.30],[349.23,0.30],[349.23,0.30],
+  [349.23,0.30],[349.23,0.30],[329.63,0.30],
+  [329.63,0.30],[329.63,0.30],[392.00,0.30],
+  [392.00,0.30],[349.23,0.30],[293.66,0.30],
+  [261.63,0.90]
 ];
-function playNote(freq,duration){
- if(!audio)return;
- const osc=audio.createOscillator();
- const gain=audio.createGain();
- osc.type='sine';osc.frequency.value=freq;
- gain.gain.setValueAtTime(.0001,audio.currentTime);
- gain.gain.exponentialRampToValueAtTime(.075,audio.currentTime+.04);
- gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+duration);
- osc.connect(gain);gain.connect(audio.destination);
- osc.start();osc.stop(audio.currentTime+duration+.05);
+
+function playNote(freq, duration) {
+  if (!audio || !freq) return;
+
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(0.0001, audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.10, audio.currentTime + 0.04
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001, audio.currentTime + duration
+  );
+
+  osc.connect(gain);
+  gain.connect(audio.destination);
+
+  osc.start();
+  osc.stop(audio.currentTime + duration + 0.05);
 }
-function startMusic(){
- const step=()=>{
-  const n=melody[noteIndex%melody.length];
-  playNote(n[0],n[1]+.12);noteIndex++;
- };
- step();musicTimer=setInterval(step,420);
+
+let noteIndex = 0;
+
+function startMusic() {
+  function step() {
+    if (!musicPlaying) return;
+
+    const note = melody[noteIndex % melody.length];
+
+    playNote(note[0], note[1] * 0.9);
+
+    noteIndex++;
+
+    musicTimer = setTimeout(step, note[1] * 1000);
+  }
+
+  step();
 }
-function stopMusic(){
- clearInterval(musicTimer);musicTimer=null;
+
+function stopMusic() {
+  clearTimeout(musicTimer);
+  musicTimer = null;
 }
-document.getElementById('musicBtn').addEventListener('click',async()=>{
- const btn=document.getElementById('musicBtn');
- if(!audio){
-  const AudioContext=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContext){showToast('当前浏览器不支持音乐播放');return;}
-  audio=new AudioContext();
- }
- if(audio.state==='suspended')await audio.resume();
- musicPlaying=!musicPlaying;
- if(musicPlaying){
-  startMusic();btn.textContent='♫ 暂停圣诞音乐';
- }else{
-  stopMusic();btn.textContent='♫ 开启圣诞音乐';
- }
+
+document.getElementById('musicBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('musicBtn');
+
+  if (!audio) {
+    const AudioContext =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) {
+      showToast('当前浏览器不支持音乐播放');
+      return;
+    }
+
+    audio = new AudioContext();
+  }
+
+  if (audio.state === 'suspended') {
+    await audio.resume();
+  }
+
+  musicPlaying = !musicPlaying;
+
+  if (musicPlaying) {
+    startMusic();
+    btn.textContent = '♫ 暂停圣诞音乐';
+  } else {
+    stopMusic();
+    btn.textContent = '♫ 开启圣诞音乐';
+  }
 });
+
 </script>
 </body>
 </html>
