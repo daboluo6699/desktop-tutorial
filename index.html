@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  height:100vh;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 65%,#142c35 0%,#07121d 48%,#020711 100%);
+  color:white;font-family:Georgia,"PingFang SC",sans-serif;
+}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.content{
+ position:absolute;inset:0;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;pointer-events:none;
+}
+h1{
+ font-size:clamp(27px,7vw,48px);letter-spacing:5px;
+ color:#f8e6b0;text-shadow:0 0 24px #d6a94b;
+ animation:glow 3s infinite alternate;
+}
+.sub{margin-top:12px;color:#d5c7a0;letter-spacing:4px;font-size:12px}
+.tree{position:relative;width:min(76vw,340px);height:min(65vh,480px);margin-top:12px}
+.star{
+ position:absolute;top:0;left:50%;transform:translateX(-50%);
+ color:#ffe9a2;font-size:48px;z-index:5;
+ text-shadow:0 0 12px #ffe28a,0 0 35px #ffcf56;
+ animation:twinkle 1.8s infinite alternate;
+}
+.layer{
+ position:absolute;left:50%;transform:translateX(-50%);
+ width:0;height:0;border-left:var(--w) solid transparent;
+ border-right:var(--w) solid transparent;
+ border-bottom:var(--h) solid var(--c);
+ filter:drop-shadow(0 8px 12px #0008);
+}
+.l1{top:48px;--w:55px;--h:115px;--c:#28684c}
+.l2{top:105px;--w:91px;--h:145px;--c:#1d5943}
+.l3{top:175px;--w:128px;--h:165px;--c:#164b3a}
+.l4{top:252px;--w:165px;--h:175px;--c:#103e32}
+.trunk{
+ position:absolute;top:405px;left:50%;transform:translateX(-50%);
+ width:38px;height:50px;background:linear-gradient(90deg,#59351e,#a46a37,#543019);
+ border-radius:3px;
+}
+.lights{position:absolute;inset:45px 0 30px;z-index:3}
+.light{
+ position:absolute;width:9px;height:9px;border-radius:50%;
+ background:#ffdb78;box-shadow:0 0 12px 4px #ffd45b99;
+ animation:blink var(--d) infinite alternate;
+}
+.light:nth-child(3n){background:#ff6b72;box-shadow:0 0 12px #ff6b72}
+.light:nth-child(3n+1){background:#9de8ce;box-shadow:0 0 12px #9de8ce}
+.ball{
+ position:absolute;width:13px;height:13px;border-radius:50%;
+ background:radial-gradient(circle at 30% 25%,#fff,#e8b44c 35%,#9b5420);
+ box-shadow:0 0 12px #f5c65b88;z-index:4;
+}
+.ground{
+ position:absolute;bottom:7%;width:100%;height:1px;
+ background:linear-gradient(90deg,transparent,#b7d5dc77,transparent);
+ box-shadow:0 0 35px 10px #8cc9d322;
+}
+.footer{
+ position:absolute;bottom:7%;text-align:center;
+ color:#c9d6d7;font-size:13px;letter-spacing:3px;
+}
+.footer span{color:#f3d58b}
+@keyframes blink{from{opacity:.35;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+@keyframes twinkle{from{transform:translateX(-50%) scale(.85)}to{transform:translateX(-50%) scale(1.15)}}
+@keyframes glow{from{text-shadow:0 0 10px #d6a94b}to{text-shadow:0 0 30px #ffe7a0}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="content">
+<h1>MERRY CHRISTMAS</h1>
+<div class="sub">✦ A LITTLE MAGIC FOR YOU ✦</div>
+<div class="tree">
+<div class="star">★</div>
+<div class="layer l1"></div>
+<div class="layer l2"></div>
+<div class="layer l3"></div>
+<div class="layer l4"></div>
+<div class="lights" id="lights"></div>
+<div class="trunk"></div>
+</div>
+<div class="ground"></div>
+<div class="footer">愿所有美好 <span>如期而至</span> ✨</div>
+</div>
+<script>
+const lights=document.getElementById('lights');
+const positions=[
+[50,13],[38,25],[61,29],[27,40],[72,43],[44,49],
+[58,56],[19,64],[38,68],[66,70],[81,73],[29,81],
+[50,84],[72,88],[42,93],[60,97]
+];
+positions.forEach((p,i)=>{
+ const e=document.createElement('i');
+ e.className='light';e.style.left=p[0]+'%';e.style.top=p[1]+'%';
+ e.style.setProperty('--d',(0.7+Math.random()*1.8)+'s');
+ lights.appendChild(e);
+});
+const balls=[
+[42,29],[59,37],[33,48],[67,52],[47,61],[24,68],
+[57,73],[76,78],[39,85],[62,91]
+];
+balls.forEach(p=>{
+ const e=document.createElement('i');e.className='ball';
+ e.style.left=p[0]+'%';e.style.top=p[1]+'%';lights.appendChild(e);
+});
+const c=document.getElementById('snow'),ctx=c.getContext('2d');
+let flakes=[];
+function resize(){
+ c.width=innerWidth*devicePixelRatio;
+ c.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ flakes=Array.from({length:Math.min(130,Math.floor(innerWidth/4))},()=>({
+ x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+ r:Math.random()*2+0.5,s:Math.random()*1.1+0.3,
+ a:Math.random()*0.7+0.2
+ }));
+}
+function draw(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ flakes.forEach(f=>{
+  ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,255,255,'+f.a+')';ctx.fill();
+  f.y+=f.s;f.x+=Math.sin(f.y*.01)*.35;
+  if(f.y>innerHeight){f.y=-5;f.x=Math.random()*innerWidth}
+ });
+ requestAnimationFrame(draw);
+}
+addEventListener('resize',resize);resize();draw();
+</script>
+</body>
+</html>
